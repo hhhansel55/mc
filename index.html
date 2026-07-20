@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Minecraft Web Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="canvas-container"></div>
+    <div id="crosshair">+</div>
+
+    <!-- Debug info -->
+    <div id="debug-panel">
+        <div>3D Web Minecraft</div>
+        <div>FPS: <span id="fps-val">0</span></div>
+        <div>Pos: <span id="pos-val">X: 0.0, Y: 0.0, Z: 0.0</span></div>
+        <div>Chunks: <span id="chunks-val">0</span></div>
+        <div>Blocks: <span id="blocks-val">0</span></div>
+        <div>Facing: <span id="facing-val">N</span></div>
+    </div>
+
+    <!-- Start / Pause Menu -->
+    <div id="menu-container">
+        <div class="menu-box">
+            <h1>MINECRAFT JS</h1>
+            <div class="subtitle">A Pure WebGL 3D Crafting Adventure</div>
+            
+            <table class="instructions">
+                <tr><td>W, A, S, D</td><td>Move Around</td></tr>
+                <tr><td>Space</td><td>Jump</td></tr>
+                <tr><td>Left Click</td><td>Break Block (Remove)</td></tr>
+                <tr><td>Right Click</td><td>Place Block (Add)</td></tr>
+                <tr><td>Mouse</td><td>Look Around (Lock Pointer)</td></tr>
+                <tr><td>1 - 5</td><td>Select Block from Hotbar</td></tr>
+                <tr><td>E</td><td>Open Full Inventory</td></tr>
+                <tr><td>R</td><td>Respawn / Reset Player</td></tr>
+            </table>
+
+            <button class="play-btn" id="play-button">START PLAYING</button>
+        </div>
+    </div>
+
+    <!-- Inventory Screen -->
+    <div id="inventory-container">
+        <div class="inventory-box">
+            <h2>Select Active Block Type</h2>
+            <p style="color: #8a8a93; font-size: 13px;">Click to assign the block to your current active hotbar slot. Press 'E' or click out to return.</p>
+            <div class="inventory-grid" id="inventory-grid">
+                <!-- Dynamically filled by JS -->
+            </div>
+            <button class="play-btn" id="close-inventory-btn" style="padding: 8px 20px; font-size: 14px; background: #c62828; box-shadow: none;">Close</button>
+        </div>
+    </div>
+
+    <!-- Hotbar HUD -->
+    <div id="hotbar-container">
+        <div class="hotbar-slot active" data-slot="0">
+            <span class="num">1</span>
+            <span class="icon">🌿</span>
+            <span class="label">Grass</span>
+        </div>
+        <div class="hotbar-slot" data-slot="1">
+            <span class="num">2</span>
+            <span class="icon">🟫</span>
+            <span class="label">Dirt</span>
+        </div>
+        <div class="hotbar-slot" data-slot="2">
+            <span class="num">3</span>
+            <span class="icon">🪨</span>
+            <span class="label">Stone</span>
+        </div>
+        <div class="hotbar-slot" data-slot="3">
+            <span class="num">4</span>
+            <span class="icon">🪵</span>
+            <span class="label">Wood</span>
+        </div>
+        <div class="hotbar-slot" data-slot="4">
+            <span class="num">5</span>
+            <span class="icon">🍃</span>
+            <span class="label">Leaves</span>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

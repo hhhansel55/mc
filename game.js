@@ -343,8 +343,8 @@ window.addEventListener('mousemove', (e) => {
     const mouseSensitivity = 0.0025;
     euler.setFromQuaternion(camera.quaternion);
 
-    euler.y -= e.clientX === undefined ? e.movementX * mouseSensitivity : 0;
-    euler.x -= e.clientY === undefined ? e.movementY * mouseSensitivity : 0;
+    euler.y -= e.movementX * mouseSensitivity;
+    euler.x -= e.movementY * mouseSensitivity;
 
     // Constrain pitch so player cannot flip upside down
     euler.x = Math.max(-Math.PI / 2.05, Math.min(Math.PI / 2.05, euler.x));

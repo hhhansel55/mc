@@ -431,13 +431,12 @@ function checkCollisions(pos, vel, dt) {
 
     // Y Axis Collision (Gravity/Jumping)
     player.onGround = false;
-    let groundY = -999;
     
     // Check blocks in local player neighborhood
-    const minX = Math.floor(player.position.x - playerRadius);
-    const maxX = Math.floor(player.position.x + playerRadius);
-    const minZ = Math.floor(player.position.z - playerRadius);
-    const maxZ = Math.floor(player.position.z + playerRadius);
+    const minX = Math.floor(nextPos.x - playerRadius);
+    const maxX = Math.floor(nextPos.x + playerRadius);
+    const minZ = Math.floor(nextPos.z - playerRadius);
+    const maxZ = Math.floor(nextPos.z + playerRadius);
     const minY = Math.floor(nextPos.y - player.height - 0.1);
     const maxY = Math.ceil(nextPos.y + 0.1);
 
@@ -464,11 +463,21 @@ function checkCollisions(pos, vel, dt) {
         }
     }
 
-    // Collision on X axis
+    // Recalculate Y range after Y collision adjustment
     const currentYMin = Math.floor(nextPos.y - player.height + 0.1);
     const currentYMax = Math.floor(nextPos.y - 0.1);
+    
+    // Recalculate X range for X-axis collision
+    const currentXMin = Math.floor(nextPos.x - playerRadius);
+    const currentXMax = Math.floor(nextPos.x + playerRadius);
+    
+    // Recalculate Z range for Z-axis collision  
+    const currentZMin = Math.floor(nextPos.z - playerRadius);
+    const currentZMax = Math.floor(nextPos.z + playerRadius);
+
+    // Collision on X axis
     for (let y = currentYMin; y <= currentYMax; y++) {
-        for (let z = minZ; z <= maxZ; z++) {
+        for (let z = currentZMin; z <= currentZMax; z++) {
             // Movement to the right (positive X)
             if (vel.x > 0) {
                 const checkX = Math.floor(nextPos.x + playerRadius);
@@ -489,8 +498,6 @@ function checkCollisions(pos, vel, dt) {
     }
 
     // Collision on Z axis
-    const currentXMin = Math.floor(nextPos.x - playerRadius);
-    const currentXMax = Math.floor(nextPos.x + playerRadius);
     for (let y = currentYMin; y <= currentYMax; y++) {
         for (let x = currentXMin; x <= currentXMax; x++) {
             // Movement forwards (positive Z)
